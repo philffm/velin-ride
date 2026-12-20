@@ -214,3 +214,21 @@ html,body{margin:0}
 /* demo: the text of the open step only */
 .st-velin .vl-demo-steps span{display:none}
 .st-velin .vl-demo-steps button[aria-current] span{display:block}
+
+/* calmer header: the logo and the language on top, a lighter headline, a quiet sign-up strip */
+.st-velin .vl-top{align-items:center;margin-bottom:40px}
+.st-velin .vl-top .vl-brand{font-size:26px;gap:10px;color:var(--vl-paper)}
+.st-velin .vl-top .vl-brand img{width:36px;height:36px;border-radius:9px}
+.st-velin .vl-top .vl-brand b{color:var(--vl-mint)}
+.st-velin .vl-top a:not(.vl-brand){font-weight:700;font-size:15px}
+.st-velin .vl-hero{padding-top:36px}
+.st-velin .vl-hero h1{margin-top:0;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.05;letter-spacing:-.03em}
+.st-velin .vl-slogan{margin-top:12px;font-weight:700;font-size:clamp(18px,1.9vw,24px)}
+.st-velin .vl-lead{font-weight:400;font-size:18px;color:var(--vl-dim)}
+.st-velin .vl-hero .vl-btn{min-height:50px;font-weight:700;font-size:16px}
+.st-velin .vl-hero .vl-small{font-weight:600}
+.st-velin .vl-form-top{background:transparent;color:var(--vl-paper);border:1px solid #3a3a3a;border-radius:16px;padding:10px 14px 10px 20px;margin-bottom:44px}
+.st-velin .vl-form-top .vl-form-head{font-weight:600;font-size:16px;letter-spacing:0;color:var(--vl-dim)}
+.st-velin .vl-form-top .vl-step{min-height:42px;padding:6px 18px;font-weight:700;font-size:15px;border-width:1px;border-color:#5a5a5a;color:var(--vl-paper)}
+.st-velin .vl-form-top .vl-step.first{background:var(--vl-mint);border-color:var(--vl-mint);color:var(--vl-ink)}
+.st-velin .vl-form-top .vl-step:hover{background:var(--vl-paper);border-color:var(--vl-paper);color:var(--vl-ink)}
