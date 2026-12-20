@@ -8,6 +8,8 @@ on:
     paths:
       - 'site/**'
       - 'android/app/src/main/assets/web/**'
+      - 'koreader/ridedisplay.koplugin/navstate.lua'
+      - 'koreader/ridedisplay.koplugin/icons/**'
       - 'tools/build_site.py'
       - 'tools/site-demo-mock.js'
       - 'tools/screenshots/scenes.py'

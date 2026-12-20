@@ -20,6 +20,11 @@ demo = out / 'velin-demo'
 for f in web.iterdir():
     if f.name == 'index.html': continue
     (shutil.copytree if f.is_dir() else shutil.copy)(f, demo / 'assets' / f.name)
+# navstate.lua and the icons are not in the web folder of a fresh checkout (git-ignored, copied in by Gradle before a
+# build): they come from the plugin, like in android/app/build.gradle.kts
+plugin = root / 'koreader/ridedisplay.koplugin'
+shutil.copy(plugin / 'navstate.lua', demo / 'assets/navstate.lua')
+shutil.copytree(plugin / 'icons', demo / 'assets/icons', dirs_exist_ok=True)
 shutil.copy(root / 'LICENSE', demo / 'LICENSE')
 commit = subprocess.run(['git', '-C', str(root), 'log', '-1', '--format=%h'], capture_output=True, text=True).stdout.strip() or 'unknown'
 
