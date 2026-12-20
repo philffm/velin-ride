@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16. Contact: info@byphil.eu
 
-Velin Ride (app name in the store: Velin Ride; in the app: Velin) is an open-source Android app (https://github.com/philffm/velin-nav) that sends navigation, music and safety information from your phone to a display on your handlebars. It has no account, no advertising and no analytics, and the developer runs no server that receives your data.
+Velin Ride (app name in the store: Velin Ride; in the app: Velin) is an open-source Android app (https://github.com/philffm/velin-ride) that sends navigation, music and safety information from your phone to a display on your handlebars. It has no account, no advertising and no analytics, and the developer runs no server that receives your data.
 
 ## What stays on your phone or your own display
 - Navigation, music, notification and ride data are read on the phone and sent only to your own display, over your local network, normally the phone's own Wi-Fi hotspot. This link is plain HTTP, protected only by a pairing code, so use your own hotspot rather than a shared network. Nothing is sent to the developer.

@@ -6,3 +6,4 @@ android/local.properties
 dist/
 android/app/src/main/assets/web/navstate.lua
 android/app/src/main/assets/web/icons/
+_site/

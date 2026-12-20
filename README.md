@@ -188,8 +188,8 @@ The plugin finds the phone by itself: on a hotspot, the phone is the reader's ga
 **You need:** an Android phone (8.0 or newer), an e-reader running KOReader (Kindle, Kobo, PocketBook…),
 and [CoMaps](https://github.com/comaps/comaps) 2026.11 or newer (or another navigation app).
 
-Download both from the [latest release](https://github.com/philffm/velin-nav/releases/latest):
-`velin-x.y.z.apk` for the phone and `ridedisplay.koplugin-x.y.z.zip` for the e-reader.
+Download both from the [latest release](https://github.com/philffm/velin-ride/releases/latest):
+`velin-ride-x.y.z.apk` for the phone and `ridedisplay.koplugin-x.y.z.zip` for the e-reader.
 
 > **Use your own phone hotspot.** On shared Wi-Fi, anyone could read message previews and press the buttons.
 > If you have to use it, switch on *Pairing code* in Velin's Ride tab and enter the code on the reader

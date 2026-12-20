@@ -5,12 +5,14 @@ newer, which files to fetch, what the checksum is); fetching and installing is i
 
 local Updater = {}
 
-Updater.API_URL = "https://api.github.com/repos/philffm/velin-nav/releases/latest"
+Updater.API_URL = "https://api.github.com/repos/philffm/velin-ride/releases/latest"
 -- Downloads must come from this project's releases; GitHub hands them on to its own storage hosts.
--- The project was called koreader-nav before: releases listed under either name are accepted.
-Updater.DOWNLOAD_PREFIX = "https://github.com/philffm/velin-nav/releases/download/"
+-- The project was called koreader-nav and then velin-nav: releases listed under any of the names are accepted
+-- (GitHub lists a renamed repository's downloads under its new name, but a plugin that is installed asks for its old one).
+Updater.DOWNLOAD_PREFIX = "https://github.com/philffm/velin-ride/releases/download/"
 Updater.DOWNLOAD_PREFIXES = {
     Updater.DOWNLOAD_PREFIX,
+    "https://github.com/philffm/velin-nav/releases/download/",
     "https://github.com/philffm/koreader-nav/releases/download/",
 }
 Updater.CHECK_EVERY = 24 * 3600 -- look once a day

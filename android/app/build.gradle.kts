@@ -12,13 +12,13 @@ val signing = Properties().apply {
 
 android {
     namespace = "dev.ridelink"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "eu.byphil.velin"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 5
+        targetSdk = 36
+        versionCode = 6
         versionName = "0.2.2"
     }
 
