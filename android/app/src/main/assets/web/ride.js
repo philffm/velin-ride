@@ -342,12 +342,13 @@
     }
     return html;
   }
-  function dockBar(d, y, hh) {
-    var pad = flo(S * 0.03), goW = flo(S * 0.2), textW = W - 2 * MARGIN - goW - 3 * pad, cardH = hh - MARGIN, cardW = W - 2 * MARGIN;
+  function dockBar(d, y, hh, left, wide) {
+    left = left || 0; wide = wide || W;
+    var pad = flo(S * 0.03), goW = flo(S * 0.2), textW = wide - 2 * MARGIN - goW - 3 * pad, cardH = hh - MARGIN, cardW = wide - 2 * MARGIN;
     var rowW = pad + textW + pad + goW, x0 = flo((cardW - rowW) / 2), tH = cardH - 2 * LINE;
     var inner = box(x0 + pad, flo((cardH - tH) / 2), textW, tH, "flex-direction:column;align-items:flex-start", ctext(d.name, 0.037, true, textW) + ctext(d.free + " free · " + d.goal + " from goal", 0.03, false, textW), "ctr");
     inner += button("Go", x0 + pad + textW + pad, 0, goW, cardH, "dock/" + d.id, false, false);
-    return card(MARGIN, y + flo(MARGIN / 2), cardW, cardH, flo(cardH / 2), LINE, false, inner, "display:block");
+    return card(left + MARGIN, y + flo(MARGIN / 2), cardW, cardH, flo(cardH / 2), LINE, false, inner, "display:block");
   }
 
   // ---- the arrow (RideScreen:arrow) ----
@@ -370,6 +371,33 @@
   }
 
   // ---- the big map view (buildMap) ----
+  // The map view on a wide screen: directions in a narrow card on the left, the map beside it, the
+  // numbers across the foot (RideScreen:buildMapWide). Null when the card does not fit: use buildMap.
+  function buildMapWide(m, h, y, lvl) {
+    var pad = flo(S * 0.04), stripH = flo(S * 0.15) + riderH(m.progress), note = m.notes && m.notes[0], noteH = note ? flo(S * 0.065) : 0;
+    var best = null;
+    if (m.docks && m.docks.on_map && m.docks.best) m.docks.rows.forEach(function (r) { if (r.id === m.docks.best) best = r; });
+    var barH = best ? flo(S * 0.12) : 0, bodyH = h - stripH, leftW = flo(W * 0.36), mapW = W - leftW, mapH = bodyH - noteH - barH;
+    if (mapH < flo(S * 0.3)) return null;
+    var textW = leftW - MARGIN - 2 * pad, street = m.banner || String(m.instruction).replace(/\n/g, " ");
+    var lines = min(2, wrapLines(street, fs(0.036), true, flo(textW / 1.035))), labelH = lines * Math.round(1.3 * fs(0.036)) + 4, gap = flo(S * 0.02);
+    var inner = bodyH - MARGIN - 2 * gap;
+    var size = min(flo(leftW * 0.45), flo(bodyH * 0.3), inner - th(0.11) - labelH - gap);
+    if (size < flo(S * 0.11)) return null;
+    var label = text(street, 0.036, true, "white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;width:" + P(textW), "tb");
+    var turn = arrow(m, size) + '<span style="height:' + P(gap) + '"></span>' + distance(m.dist_value, m.dist_unit, 0.11, 0.05) + label;
+    var html = card(flo(MARGIN / 2), y + flo(MARGIN / 2), leftW - MARGIN, bodyH - MARGIN, flo(S * 0.06), 0, true, turn, "flex-direction:column;text-align:center", "map");
+    var moved = pan.x !== 0 || pan.y !== 0, rb = flo(S * 0.11);
+    html += box(leftW, y, mapW, mapH, "overflow:hidden;background:#fff;touch-action:none", box(0, 0, mapW, mapH, "", routeMap(m.path, mapW, mapH, flo(S * 0.026), true, lvl, pan), "mapin"), "pan", "cycle");
+    if (moved) html += box(W - rb - MARGIN, y + mapH - rb - MARGIN, rb, rb, "border-radius:50%;background:#fff;box-shadow:inset 0 0 0 " + P(max(3, LINE)) + " #000",
+      '<svg viewBox="0 0 24 24" style="width:60%;height:60%"><circle cx="12" cy="12" r="5" fill="none" stroke="#000" stroke-width="2"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="#000" stroke-width="2"/></svg>', "ctr", "recenter");
+    var cy = y + mapH;
+    if (note) { html += box(leftW, cy, mapW, noteH, "", ctext(note, 0.038, true, mapW - 2 * pad), "ctr"); cy += noteH; }
+    if (best) html += dockBar(best, cy, barH, leftW, mapW);
+    html += stats(m.cells, y + bodyH, stripH, m.progress, null);
+    return html;
+  }
+
   function buildMap(m, h, y, lvl) {
     var pad = flo(S * 0.04), topH = flo(S * 0.25), stripH = flo(S * 0.15) + riderH(m.progress), note = m.notes && m.notes[0], noteH = note ? flo(S * 0.065) : 0;
     var best = null;
@@ -584,7 +612,7 @@
     if (!noBar) tail += controls(m.media, H - ROW_H, !!m.drawer);
     var body = "", native = true;
     if (opts.legacy) native = false;
-    else if (m.map_big && !(m.docks && !m.docks.on_map)) body = buildMap(m, bodyH, bodyY, lvl);
+    else if (m.map_big && !(m.docks && !m.docks.on_map)) body = (W > H * 1.2 && buildMapWide(m, bodyH, bodyY, lvl)) || buildMap(m, bodyH, bodyY, lvl);
     else if (m.stale) body = buildStale(m, bodyH, bodyY);
     else if (m.mode !== "nav") body = buildStatus(m, bodyH, bodyY, opts);
     else body = buildNav(m, bodyH, !!m.call, bodyY, lvl);

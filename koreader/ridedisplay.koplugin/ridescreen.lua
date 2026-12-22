@@ -1183,8 +1183,68 @@ function RideScreen:buildMap(model, h, y)
     }
 end
 
+--- The map view on a wide screen: the directions in a narrow card on the left, the map beside it,
+-- the numbers across the foot. Same things as buildMap, in two columns. Returns nil when the
+-- height is too small for the card (a call and a message on top), so the caller falls back.
+function RideScreen:buildMapWide(model, h, y)
+    local w, line = self.dimen.w, self.line
+    local short = math.min(w, self.dimen.h)
+    local pad = math.floor(short * 0.04)
+    local m = self:margin()
+    local strip_h = math.floor(short * 0.15) + self:riderHeight(model.progress)
+    local note = model.notes and model.notes[1]
+    local note_h = note and math.floor(short * 0.065) or 0
+    local best_row
+    if model.docks and model.docks.on_map and model.docks.best then
+        for _, r in ipairs(model.docks.rows) do if r.id == model.docks.best then best_row = r end end
+    end
+    local bar_h = best_row and math.floor(short * 0.12) or 0
+    local body_h = h - strip_h
+    local left_w = math.floor(w * 0.36)
+    local map_w = w - left_w
+    local map_h = body_h - note_h - bar_h
+    if map_h < math.floor(short * 0.3) then return nil end
+
+    -- The card: arrow, distance, street. They have to fit its height, or the arrow shrinks / we give up.
+    local text_w = left_w - m - 2 * pad
+    local street = model.banner or (model.instruction:gsub("\n", " "))
+    local dist = self:distance(model.dist_value, model.dist_unit, 0.11, 0.05)
+    local label = TextBoxWidget:new{ text = street, face = face(BOLD, 0.036), bold = true,
+        width = text_w, height = math.floor(short * 0.11), height_adjust = true,
+        height_overflow_show_ellipsis = true, alignment = "center" }
+    local gap = math.floor(short * 0.02)
+    local inner = body_h - m - 2 * gap
+    local arrow = math.min(math.floor(left_w * 0.45), math.floor(body_h * 0.3),
+        inner - dist:getSize().h - label:getSize().h - gap)
+    if arrow < math.floor(short * 0.11) then
+        dist:free(); label:free()
+        return nil
+    end
+    local turn = VerticalGroup:new{ align = "center",
+        self:arrow(model, arrow), VerticalSpan:new{ width = gap }, dist, label }
+    local card = CenterContainer:new{ dimen = Geom:new{ w = left_w, h = body_h },
+        Card:new{ width = left_w - m, height = body_h - m, radius = math.floor(short * 0.06),
+            invert = true, child = turn } }
+
+    -- The map's own taps (places, docks) are added while it paints and sit ahead of this one.
+    table.insert(self.regions, { x = 0, y = y, w = w, h = map_h, action = "map" })
+    local right = VerticalGroup:new{ align = "left",
+        RouteLine:new{ width = map_w, height = map_h, path = self:placeTaps(model.path),
+            thick = math.floor(short * 0.026), places = true, screen = self },
+        note and CenterContainer:new{ dimen = Geom:new{ w = map_w, h = note_h },
+            TextWidget:new{ text = note, face = face(BOLD, 0.038), max_width = map_w - 2 * pad } }
+            or VerticalSpan:new{ width = 0 },
+        best_row and self:dockBar(best_row, map_w, bar_h, y + map_h + note_h, left_w) or VerticalSpan:new{ width = 0 },
+    }
+    return VerticalGroup:new{ align = "left",
+        HorizontalGroup:new{ align = "top", card, right },
+        self:statsCard(model.cells, strip_h, model.progress),
+    }
+end
+
 --- "Best dock: name · 8 free · 170 m from goal" and Go; Go starts the route there (the bar is the question).
-function RideScreen:dockBar(d, w, h, y)
+function RideScreen:dockBar(d, w, h, y, x0)
+    x0 = x0 or 0
     local m = self:margin()
     local short = math.min(w, self.dimen.h)
     local pad = math.floor(short * 0.03)
@@ -1194,7 +1254,7 @@ function RideScreen:dockBar(d, w, h, y)
         TextWidget:new{ text = d.name, face = face(BOLD, 0.037), max_width = text_w },
         TextWidget:new{ text = string.format("%d free · %s from goal", d.free, d.goal), face = face(REGULAR, 0.03), max_width = text_w },
     }
-    local go = self:button("Go", go_w, h - m, w - m - go_w - pad, y + math.floor(m / 2), "dock/" .. d.id, false)
+    local go = self:button("Go", go_w, h - m, x0 + w - m - go_w - pad, y + math.floor(m / 2), "dock/" .. d.id, false)
     return CenterContainer:new{ dimen = Geom:new{ w = w, h = h },
         Card:new{ width = w - 2 * m, height = h - m, radius = math.floor((h - m) / 2), border = self.line,
             child = HorizontalGroup:new{ align = "center", HorizontalSpan:new{ width = pad },
@@ -2394,7 +2454,16 @@ function RideScreen:build(model)
     elseif model.panel then
         table.insert(stack, self:buildPanel(model.panel, body_h, y))
     elseif model.map_big and not (model.docks and not model.docks.on_map) then
-        table.insert(stack, self:buildMap(model, body_h, y))
+        -- A wide screen (the reader on its side) puts the directions beside the map.
+        -- A failure in the new layout must never blank the screen: fall back to the old one.
+        local wide
+        if w > self.dimen.h * 1.2 then
+            local saved = {}
+            for i, r in ipairs(self.regions) do saved[i] = r end
+            local ok, built = pcall(self.buildMapWide, self, model, body_h, y)
+            if ok then wide = built else self.regions = saved end
+        end
+        table.insert(stack, wide or self:buildMap(model, body_h, y))
     elseif model.stale then
         table.insert(stack, self:buildStale(model, body_h, y))
     elseif model.mode == "nav" then
