@@ -72,6 +72,22 @@
       b.style.left = at + 'px'; b.style.top = y(at, w) + 'px'
     })
   }
+  // the why of a stop is a small bubble that sits on it
+  pois.forEach(function (b) {
+    var tip = document.getElementById(b.getAttribute('popovertarget'))
+    tip.addEventListener('toggle', function (e) {
+      if (e.newState !== 'open') return
+      var r = b.getBoundingClientRect(), mid = r.left + r.width / 2
+      var width = tip.offsetWidth, max = document.documentElement.clientWidth
+      var left = Math.max(12, Math.min(mid - width / 2, max - 12 - width))
+      tip.style.left = left + scrollX + 'px'
+      tip.style.top = r.top + scrollY - tip.offsetHeight - 12 + 'px'
+      tip.style.setProperty('--vl-tip', Math.max(20, Math.min(mid - left, width - 20)) + 'px')
+    })
+  })
   lay()
-  addEventListener('resize', lay)
+  addEventListener('resize', function () {
+    lay()
+    document.querySelectorAll('.vl-why:popover-open').forEach(function (t) { t.hidePopover() })
+  })
 })()
