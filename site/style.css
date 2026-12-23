@@ -42,57 +42,49 @@ html,body{margin:0}
 
 .st-velin .vl-ctas-second{margin-top:16px}
 
-/* hero: ink, the words left, the display on its bar right */
-.st-velin .vl-hero{background:var(--vl-ink);color:var(--vl-paper);padding:96px 0 72px;overflow:hidden}
-.st-velin .vl-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
-.st-velin .vl-hero-words{padding-bottom:0}
-.st-velin .vl-hero h1{margin-top:34px}
-.st-velin .vl-slogan{margin-top:18px;font-weight:900;font-size:clamp(28px,3.4vw,42px);color:var(--vl-mint);letter-spacing:-.02em}
-.st-velin .vl-lead{margin-top:22px;max-width:31em;font-size:20px;font-weight:600;color:#e7e2d6}
-/* the film beside the words: portrait, never taller than the window */
-.st-velin .vl-hero-grid{align-items:center}
-.st-velin .vl-video{margin:0;justify-self:center;width:min(100%,calc((100vh - 140px) * 9 / 16),420px)}
-.st-velin .vl-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:24px;background:#000;border:3px solid #2a2a2a}
-.st-velin .vl-video figcaption{margin-top:14px;font-size:15px;color:var(--vl-dim)}
-.st-velin .vl-video .vl-ai{margin-top:8px;font-weight:800;color:var(--vl-mint)}
-.st-velin .vl-script{margin-top:10px;border:0;max-width:none}
-.st-velin .vl-script summary{padding:6px 28px 6px 0;font-size:15px;color:var(--vl-paper)}
-.st-velin .vl-script summary::after{top:0;font-size:22px}
-.st-velin .vl-script p{padding:4px 0 6px;color:var(--vl-dim)}
-.st-velin .vl-script .vl-script-note{font-size:13px}
-/* the drawn display on its bar, on a dark stage beside the big number */
-.st-velin .vl-big-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.st-velin .vl-bike{position:relative;display:flex;flex-direction:column;align-items:center;padding:40px 24px 0;border-radius:32px;background:var(--vl-ink);overflow:hidden}
-.st-velin .vl-device{position:relative;z-index:1;width:min(100%,430px);padding:16px;border-radius:30px;background:#0b0b0b;border:3px solid #2a2a2a;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.st-velin .vl-screen{background:var(--vl-white);color:#000;border-radius:14px;padding:14px;font-family:var(--vl-font)}
-.st-velin .vl-status{display:flex;justify-content:space-between;font-weight:800;font-size:15px;padding:0 4px 10px;border-bottom:3px solid #000}
-.st-velin .vl-turn{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:14px;padding:22px 20px;border-radius:18px;background:#000;color:#fff}
-.st-velin .vl-arrow{width:54px;height:82px}
-.st-velin .vl-dist{font-weight:900;font-size:clamp(52px,7vw,96px);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
-.st-velin .vl-dist small{font-size:.4em;letter-spacing:0}
-.st-velin .vl-street{margin-top:8px;font-weight:800;font-size:22px}
-.st-velin .vl-chips{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.st-velin .vl-chips span{border:3px solid #000;border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
-.st-velin .vl-bar{display:block;width:100%;max-width:560px;margin-top:-8px;height:auto}
+/* hero: ink; the words left, the maker with the display right, standing on the section's edge */
+.st-velin .vl-hero{background:var(--vl-ink);color:var(--vl-paper);padding:32px 0 0;overflow:hidden}
+.st-velin .vl-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;font-size:16px}
+.st-velin .vl-top a{text-decoration:none;color:var(--vl-dim)}
+.st-velin .vl-top a:hover{color:var(--vl-mint)}
+.st-velin .vl-top .vl-brand{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;row-gap:3px;font-size:28px;color:var(--vl-paper)}
+.st-velin .vl-top .vl-brand img{width:34px;height:34px;border-radius:8px}
+.st-velin .vl-brand small{grid-column:2;font-size:12px;font-weight:700;letter-spacing:0;color:var(--vl-dim)}
+.st-velin .vl-hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:end;margin-top:16px}
+.st-velin .vl-hero-words{align-self:center;padding:32px 0 64px}
+.st-velin .vl-hero h1{font-size:clamp(46px,7.2vw,96px);line-height:.95}
+.st-velin .vl-lead{margin-top:22px;max-width:28em;font-size:20px;font-weight:600;color:#e7e2d6}
 
-/* the giant number */
-.st-velin .vl-big{background:var(--vl-paper)}
-.st-velin .vl-giant{font-weight:900;font-size:clamp(120px,19vw,260px);line-height:.8;letter-spacing:-.06em;color:var(--vl-ink)}
-.st-velin .vl-giant span{font-size:.3em;letter-spacing:0;color:var(--vl-cactus)}
-.st-velin .vl-big h2{margin-top:28px;max-width:14em}
-.st-velin .vl-three{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.st-velin .vl-three li{border-top:6px solid var(--vl-ink);padding-top:16px;font-size:18px;color:var(--vl-muted)}
-.st-velin .vl-three b{display:block;font-weight:900;font-size:24px;line-height:1.15;color:var(--vl-ink);margin-bottom:8px}
+/* a person cut out, in front of a mint arch */
+.st-velin .vl-person{position:relative;justify-self:center;align-self:end;width:min(100%,470px)}
+.st-velin .vl-person::before{content:"";position:absolute;left:4%;right:4%;bottom:0;top:12%;border-radius:999px 999px 0 0;background:var(--vl-mint)}
+.st-velin .vl-person img{position:relative;display:block;width:100%;height:auto}
 
-/* the renders */
-.st-velin .vl-features{background:var(--vl-white);border-top:3px solid var(--vl-ink);border-bottom:3px solid var(--vl-ink)}
-.st-velin .vl-grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
-@media (max-width:1000px){.st-velin .vl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.st-velin .vl-card figure{margin:0 0 18px;padding:12px;border-radius:22px;background:var(--vl-ink)}
-.st-velin .vl-card img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+/* the film and the three reasons */
+.st-velin .vl-watch-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,560px);gap:80px;justify-content:center;align-items:center}
+.st-velin .vl-video{margin:0;width:100%}
+.st-velin .vl-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:24px;background:#000}
+.st-velin .vl-three{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:24px}
+.st-velin .vl-three li{border-top:4px solid var(--vl-ink);padding-top:12px;color:var(--vl-muted)}
+.st-velin .vl-three b{display:block;font-weight:900;font-size:23px;line-height:1.15;color:var(--vl-ink);margin-bottom:6px}
+.st-velin .vl-film{margin-top:10px;border:0;max-width:none}
+.st-velin .vl-film:last-of-type{border:0}
+.st-velin .vl-film>summary{padding:4px 28px 4px 0;font-size:15px;font-weight:800}
+.st-velin .vl-film>summary::after{top:-2px;font-size:22px}
+.st-velin .vl-video-notes{margin-top:8px;font-size:14px;color:var(--vl-muted)}
+.st-velin .vl-video-notes .vl-ai{margin-top:8px;font-weight:800;color:var(--vl-cactus)}
+.st-velin .vl-video-notes .vl-script{margin-top:8px;border:0}
+.st-velin .vl-video-notes .vl-script summary{padding:4px 28px 4px 0;font-size:14px}
+.st-velin .vl-video-notes .vl-script summary::after{top:-2px;font-size:22px}
+.st-velin .vl-video-notes p{padding:0;max-width:none}
+
+/* the renders: four across */
+.st-velin .vl-features{background:var(--vl-paper)}
+.st-velin .vl-grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.st-velin .vl-card figure{margin:0 0 18px;padding:10px;border-radius:20px;background:var(--vl-ink)}
+.st-velin .vl-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:12px;background:#fff}
 .st-velin .vl-card p{margin-top:8px;color:var(--vl-muted);font-size:17px}
-/* seven cards in three columns: the last one lies across the row */
-@media (min-width:1001px){.st-velin .vl-card:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:1fr 1fr;column-gap:28px}.st-velin .vl-card:last-child:nth-child(3n+1) figure{grid-row:1/3;margin:0}.st-velin .vl-card:last-child:nth-child(3n+1) :is(h3,p){grid-column:2;max-width:26em}.st-velin .vl-card:last-child:nth-child(3n+1) h3{grid-row:1;align-self:end}.st-velin .vl-card:last-child:nth-child(3n+1) p{grid-row:2;align-self:start}}
+.st-velin .vl-also{margin-top:32px;font-weight:800}
 
 /* SOS: cactus */
 .st-velin .vl-sos{background:var(--vl-cactus);color:var(--vl-paper)}
@@ -108,7 +100,7 @@ html,body{margin:0}
 
 /* platforms */
 .st-velin .vl-works{background:var(--vl-paper)}
-.st-velin .vl-platforms{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.st-velin .vl-platforms{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .st-velin .vl-platforms li{display:flex;flex-direction:column;gap:6px;padding:20px;border:3px solid var(--vl-ink);border-radius:20px;background:var(--vl-white);font-size:16px;color:var(--vl-muted)}
 .st-velin .vl-platforms b{font-weight:900;font-size:21px;line-height:1.15;color:var(--vl-ink)}
 .st-velin .vl-state{align-self:flex-start;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px;background:var(--vl-ink);color:var(--vl-mint)}
@@ -118,20 +110,12 @@ html,body{margin:0}
 .st-velin .vl-platforms [data-state="no"] .vl-state{background:transparent;color:var(--vl-muted);border:2px solid #b9b3a6}
 .st-velin .vl-maps{margin-top:24px;max-width:46em;font-weight:700;font-size:18px}
 
-/* where it stands: ink strip */
-.st-velin .vl-standing{background:var(--vl-ink);color:var(--vl-paper)}
-.st-velin .vl-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
-.st-velin .vl-cols h3{color:var(--vl-mint);font-size:28px}
-.st-velin .vl-cols ul{margin:16px 0 0;padding:0;list-style:none}
-.st-velin .vl-cols li{padding:12px 0 12px 34px;border-top:1px solid rgba(246,242,233,.2);position:relative;font-weight:600}
-.st-velin .vl-cols li::before{content:"";position:absolute;left:0;top:20px;width:16px;height:16px;border-radius:50%;background:var(--vl-mint)}
-.st-velin .vl-cols > div + div li::before{background:transparent;border:3px solid var(--vl-mint)}
-
-/* closed test: mint */
-.st-velin .vl-test{background:var(--vl-mint);color:var(--vl-ink)}
-.st-velin .vl-test-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.st-velin .vl-test-grid > div > p{margin-top:20px;font-size:19px;font-weight:600}
-.st-velin .vl-fine{margin:20px 0 0;padding:0 0 0 20px;font-size:17px}
+/* closed test: white */
+.st-velin .vl-test{background:var(--vl-white);padding-bottom:0}
+.st-velin .vl-test-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:end}
+.st-velin .vl-test-words{align-self:center;padding-bottom:clamp(64px,10vw,128px)}
+.st-velin .vl-test-words > p{margin-top:20px;font-size:19px;font-weight:600}
+.st-velin .vl-fine{margin:20px 0 0;padding:0 0 0 20px;font-size:16px;color:var(--vl-muted)}
 .st-velin .vl-fine li{margin:6px 0}
 
 /* questions */
@@ -146,44 +130,52 @@ html,body{margin:0}
 .st-velin details p{padding:0 0 22px;max-width:44em;color:var(--vl-muted)}
 .st-velin details a{color:var(--vl-cactus);font-weight:800}
 
-/* the end and the footer */
-.st-velin .vl-end{background:var(--vl-ink);color:var(--vl-paper);text-align:left}
-.st-velin .vl-end h2{margin-top:28px;font-size:clamp(64px,11vw,150px);line-height:.9}
-.st-velin .vl-foot{background:var(--vl-ink);color:var(--vl-dim);border-top:1px solid rgba(246,242,233,.15);font-size:14px;padding:26px 0 44px}
+/* the end: mint, so the black jacket and the bike stand out */
+.st-velin .vl-end{background:var(--vl-mint);color:var(--vl-ink);padding-bottom:0}
+.st-velin .vl-end a:focus-visible{outline-color:var(--vl-ink)}
+.st-velin .vl-end-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:end}
+.st-velin .vl-end-grid > div:first-child{align-self:center;padding-bottom:clamp(64px,10vw,128px)}
+.st-velin .vl-end h2{font-size:clamp(60px,9vw,124px);line-height:.92}
+.st-velin .vl-end .vl-person::before{display:none}
+.st-velin .vl-end .vl-person{padding-bottom:16px}
+.st-velin .vl-btn-ink{background:var(--vl-ink);color:var(--vl-paper)}
+.st-velin .vl-end .vl-btn-line:hover{background:var(--vl-ink);color:var(--vl-paper);border-color:var(--vl-ink)}
+.st-velin .vl-end .vl-small{color:var(--vl-ink)}
+.st-velin .vl-foot{background:var(--vl-ink);color:var(--vl-dim);font-size:14px;padding:26px 0 44px}
+.st-velin .vl-foot p{margin-top:8px}
 
 @media (max-width:980px){
-  .st-velin .vl-hero-grid,.st-velin .vl-test-grid{grid-template-columns:1fr}
-  .st-velin .vl-big-grid{grid-template-columns:1fr}
-  .st-velin .vl-video{width:min(100%,420px)}
-  .st-velin .vl-platforms{grid-template-columns:repeat(2,1fr)}
+  .st-velin .vl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-velin .vl-platforms{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .st-velin .vl-hero-grid,.st-velin .vl-test-grid,.st-velin .vl-end-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .st-velin .vl-hero-words{padding:24px 0 32px}
+  .st-velin .vl-person{width:min(100%,380px)}
+  .st-velin .vl-watch-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .st-velin .vl-video{width:min(100%,340px);justify-self:center}
+  /* the words first, the person below, still standing on the section's edge */
+  .st-velin .vl-test-grid > .vl-person{order:2}
+  .st-velin .vl-test-words,.st-velin .vl-end-grid > div:first-child{padding-bottom:40px}
 }
 @media (max-width:700px){
-  .st-velin .vl-hero{padding-top:84px}
-  .st-velin .vl-three,.st-velin .vl-cols,.st-velin .vl-sos-grid{grid-template-columns:1fr}
+  .st-velin .vl-sos-grid{grid-template-columns:1fr}
   .st-velin .vl-sos figure{max-width:300px}
-  .st-velin .vl-platforms{grid-template-columns:1fr}
-  .st-velin .vl-brand{font-size:28px}
-  .st-velin .vl-brand img{width:44px;height:44px}
   .st-velin summary{font-size:20px}
   .st-velin .vl-grid{grid-template-columns:1fr}
-  .st-velin .vl-turn{gap:12px;padding:18px 14px}
-  .st-velin .vl-arrow{width:40px;height:62px}
-  .st-velin .vl-street{font-size:18px}
-  .st-velin .vl-bike{padding:24px 14px 0}
+  .st-velin .vl-card{max-width:420px}
+  .st-velin .vl-top .vl-brand{font-size:24px}
+  .st-velin .vl-top .vl-brand img{width:30px;height:30px}
 }
 /* the only movement: the button colours; without motion they simply change */
 @media (prefers-reduced-motion:no-preference){.st-velin .vl-btn{transition:background-color .15s,color .15s}}
 
-/* sign-up box */
-.st-velin .vl-form{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:24px;background:var(--vl-paper);border:3px solid var(--vl-ink);scroll-margin-top:80px}
-.st-velin .vl-form-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 16px;align-items:center;margin-bottom:36px;padding:18px 22px;color:var(--vl-ink)}
-.st-velin .vl-form-top>*{margin:0}
-.st-velin .vl-form-top .vl-form-head{font-weight:900;font-size:21px;letter-spacing:-.02em;line-height:1.15}
-@media (max-width:860px){.st-velin .vl-form-top{grid-template-columns:1fr}}
+/* sign-up steps */
+.st-velin .vl-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;scroll-margin-top:80px}
 .st-velin .vl-step{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 22px;line-height:1.2;border:2px solid var(--vl-ink);border-radius:999px;color:var(--vl-ink);font:900 18px var(--vl-font);text-align:center;text-decoration:none}
 .st-velin .vl-step.first{background:var(--vl-ink);color:var(--vl-paper)}
 .st-velin .vl-step:hover{background:var(--vl-cactus);border-color:var(--vl-cactus);color:var(--vl-paper)}
-.st-velin .vl-hint{margin:6px 0 0;font-size:15px;color:var(--vl-muted)}
+.st-velin .vl-hint{flex-basis:100%;margin:6px 0 0;font-size:15px;color:var(--vl-muted)}
 .st-velin .vl-hint a{color:var(--vl-cactus);font-weight:800}
 
 /* "Try it" */
@@ -191,63 +183,16 @@ html,body{margin:0}
 .st-velin .vl-demo-device{position:relative;aspect-ratio:507/718;overflow:hidden}
 .st-velin .vl-demo-device img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
 .st-velin .vl-demo-device iframe{position:absolute;left:0;top:0;width:402px;height:544px;border:0;background:#fff;transform-origin:0 0}
-.st-velin .vl-demo-support{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin-bottom:14px}
-.st-velin .vl-demo-support svg{flex:none;align-self:flex-end;transform:scaleY(-1)}   /* the arrow points down at the case */
-.st-velin .vl-demo-box{max-width:300px;margin-bottom:18px;padding:18px 20px;border:3px solid var(--vl-ink);border-radius:16px}
-.st-velin .vl-demo-support b{font-size:20px;font-weight:900}
-.st-velin .vl-demo-support p{margin:4px 0 12px}
-.st-velin .vl-demo-support .vl-btn-line:hover{background:var(--vl-ink);color:var(--vl-paper);border-color:var(--vl-ink)}
 .st-velin .vl-demo-steps{list-style:none;margin:0;padding:0;max-width:34em}
 .st-velin .vl-demo-steps li{border-top:3px solid var(--vl-ink)}
 .st-velin .vl-demo-steps button{display:block;width:100%;padding:16px 0;border:0;background:none;color:var(--vl-muted);text-align:left;font:800 22px/1.25 var(--vl-font);cursor:pointer}
 .st-velin .vl-demo-steps button[aria-current]{color:var(--vl-ink)}
 .st-velin .vl-demo-steps span{display:block;margin-top:8px;font:600 17px/1.5 var(--vl-font);color:var(--vl-muted)}
 /* the steps first, the reader with its grip on the outer edge; on a phone the reader comes first */
-@media (min-width:861px){.st-velin .vl-demo-grid > div:first-child{order:2;margin-top:-170px}}   /* the box sits beside the heading */
-@media (min-width:861px){.st-velin .vl-demo h2,.st-velin .vl-demo .vl-sub{max-width:calc(100% - 444px)}}
+@media (min-width:861px){.st-velin .vl-demo-grid > div:first-child{order:2}}
 @media (max-width:860px){.st-velin .vl-demo-grid{grid-template-columns:minmax(0,420px);gap:24px}}
 
-/* top bar: language and the author */
-.st-velin .vl-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:28px;font-weight:800;font-size:16px}
-.st-velin .vl-top a{text-decoration:none;color:var(--vl-dim)}
-.st-velin .vl-top a:hover{color:var(--vl-mint)}
 /* demo: the text of the open step only */
+.st-velin .vl-demo{background:var(--vl-white)}
 .st-velin .vl-demo-steps span{display:none}
 .st-velin .vl-demo-steps button[aria-current] span{display:block}
-
-/* header: the logo and the language on top, the headline and the film, the sign-up bar at the foot; the whole thing about
-   two thirds of the window, so the next section peeks out. Type steps of 1.25, spacing in steps of 8, columns 62 : 38. */
-.st-velin .vl-top{align-items:center;margin-bottom:24px}
-.st-velin .vl-top .vl-brand{font-size:25px;gap:10px;color:var(--vl-paper)}
-.st-velin .vl-top .vl-brand img{width:40px;height:40px;border-radius:10px}
-.st-velin .vl-top a:not(.vl-brand){font-weight:700;font-size:16px}
-.st-velin .vl-hero{padding:32px 0 40px}
-.st-velin .vl-hero-grid{grid-template-columns:1.62fr 1fr}
-.st-velin .vl-hero h1{margin-top:0;font-weight:800;font-size:clamp(39px,min(5.2vw,8vh),61px);line-height:1.02}
-.st-velin .vl-slogan{margin-top:16px;font-weight:800;font-size:25px}
-.st-velin .vl-lead{margin-top:16px;font-weight:600;font-size:20px}
-.st-velin .vl-ctas-second{margin-top:24px}
-.st-velin .vl-hero .vl-btn{min-height:48px;font-weight:800;font-size:16px}
-.st-velin .vl-hero .vl-btn-line{border-color:transparent;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
-.st-velin .vl-video{width:clamp(200px,calc((68vh - 270px) * 9 / 16),380px)}
-@media (max-width:860px){.st-velin .vl-hero-grid{grid-template-columns:1fr}.st-velin .vl-video{width:min(100%,360px)}}
-
-/* the fine print of the film: closed under it */
-.st-velin .vl-film{margin-top:8px;border:0;max-width:none;color:var(--vl-dim)}
-.st-velin .vl-film:last-of-type{border:0}
-.st-velin .vl-film>summary{padding:4px 28px 4px 0;font-size:14px;font-weight:700;color:var(--vl-paper)}
-.st-velin .vl-film>summary::after{top:-2px;font-size:22px}
-.st-velin .vl-video-notes{margin:8px 0 0;font-size:13px;color:var(--vl-dim)}
-.st-velin .vl-video-notes .vl-ai{margin-top:8px;font-weight:800;color:var(--vl-mint)}
-.st-velin .vl-video-notes .vl-script{margin-top:8px;border:0;max-width:none}
-.st-velin .vl-video-notes .vl-script summary{padding:4px 28px 4px 0;font-size:13px;color:var(--vl-paper)}
-.st-velin .vl-video-notes .vl-script summary::after{top:-2px;font-size:22px}
-.st-velin .vl-video-notes .vl-script p{padding:4px 0 6px;color:var(--vl-dim)}
-
-/* sign-up bar at the foot of the header: one line */
-.st-velin .vl-hero .vl-form-top{margin:32px 0 0;padding:8px 12px 8px 24px;border-width:2px}
-.st-velin .vl-hero .vl-form-top .vl-form-head{font-weight:800;font-size:18px}
-.st-velin .vl-hero .vl-step{min-height:44px;font-size:16px}
-.st-velin .vl-hero .vl-step:not(.first){border-color:transparent;text-decoration:underline;text-underline-offset:4px}
-.st-velin .vl-film p{padding:0;max-width:none;color:var(--vl-dim)}
-.st-velin .vl-film .vl-ai{color:var(--vl-mint)}
