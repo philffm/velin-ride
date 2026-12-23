@@ -55,7 +55,7 @@
   new IntersectionObserver(function (es) { if (!es[0].isIntersecting) pause(); else if (!held) play() }, { threshold: 0.5 }).observe(frame)
 })()
 
-// the road between the hero and the film: a wave as wide as the window, with the stops on it
+// the road between the film and the demo: a wave as wide as the window, with the stops on it
 ;(function () {
   var road = document.querySelector('.vl-road')
   if (!road) return
