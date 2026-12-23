@@ -183,13 +183,20 @@ html,body{margin:0}
 .st-velin .vl-demo-device{position:relative;aspect-ratio:507/718;overflow:hidden}
 .st-velin .vl-demo-device img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
 .st-velin .vl-demo-device iframe{position:absolute;left:0;top:0;width:402px;height:544px;border:0;background:#fff;transform-origin:0 0}
+.st-velin .vl-demo-support{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin-bottom:14px}
+.st-velin .vl-demo-support svg{flex:none;align-self:flex-end;transform:scaleY(-1)}   /* the arrow points down at the case */
+.st-velin .vl-demo-box{max-width:300px;margin-bottom:18px;padding:18px 20px;border:3px solid var(--vl-ink);border-radius:16px}
+.st-velin .vl-demo-support b{font-size:20px;font-weight:900}
+.st-velin .vl-demo-support p{margin:4px 0 12px}
+.st-velin .vl-demo-support .vl-btn-line:hover{background:var(--vl-ink);color:var(--vl-paper);border-color:var(--vl-ink)}
 .st-velin .vl-demo-steps{list-style:none;margin:0;padding:0;max-width:34em}
 .st-velin .vl-demo-steps li{border-top:3px solid var(--vl-ink)}
 .st-velin .vl-demo-steps button{display:block;width:100%;padding:16px 0;border:0;background:none;color:var(--vl-muted);text-align:left;font:800 22px/1.25 var(--vl-font);cursor:pointer}
 .st-velin .vl-demo-steps button[aria-current]{color:var(--vl-ink)}
 .st-velin .vl-demo-steps span{display:block;margin-top:8px;font:600 17px/1.5 var(--vl-font);color:var(--vl-muted)}
 /* the steps first, the reader with its grip on the outer edge; on a phone the reader comes first */
-@media (min-width:861px){.st-velin .vl-demo-grid > div:first-child{order:2}}
+@media (min-width:861px){.st-velin .vl-demo-grid > div:first-child{order:2;margin-top:-170px}}   /* the box sits beside the heading */
+@media (min-width:861px){.st-velin .vl-demo h2,.st-velin .vl-demo .vl-sub{max-width:calc(100% - 444px)}}
 @media (max-width:860px){.st-velin .vl-demo-grid{grid-template-columns:minmax(0,420px);gap:24px}}
 
 /* demo: the text of the open step only */
