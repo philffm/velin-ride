@@ -60,16 +60,20 @@
   var road = document.querySelector('.vl-road')
   if (!road) return
   var rider = road.querySelector('.vl-rider'), pois = road.querySelectorAll('.vl-poi')
-  function y(x, w) { return 90 + 24 * Math.sin(2 * Math.PI * (x - w / 2) / 640) }
+  function y(x, w) { return 200 + 18 * Math.sin(2 * Math.PI * (x - w / 2) / 640) }
   function lay() {
     var w = road.clientWidth, d = '', x
     for (x = -60; x <= w + 72; x += 12) d += (d ? 'L' : 'M') + x + ' ' + y(x, w).toFixed(1)
     road.querySelectorAll('path[class]').forEach(function (p) { p.setAttribute('d', d) })
     rider.style.offsetPath = 'path("' + d + '")'
     var span = Math.min(w, 1180), left = (w - span) / 2
+    road.querySelectorAll('.vl-tree').forEach(function (t, i) {
+      var at = left + span * (i + 1) / pois.length
+      t.style.left = at + 'px'; t.style.top = y(at, w) - 44 + 'px'
+    })
     pois.forEach(function (b, i) {
       var at = left + span * (i + 0.5) / pois.length
-      b.style.left = at + 'px'; b.style.top = y(at, w) + 'px'
+      b.style.left = at + 'px'; b.style.top = y(at, w) - 36 + 'px'
     })
   }
   // the why of a stop is a small bubble that sits on it
