@@ -54,3 +54,24 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return
   new IntersectionObserver(function (es) { if (!es[0].isIntersecting) pause(); else if (!held) play() }, { threshold: 0.5 }).observe(frame)
 })()
+
+// the road between the hero and the film: a wave as wide as the window, with the stops on it
+;(function () {
+  var road = document.querySelector('.vl-road')
+  if (!road) return
+  var rider = road.querySelector('.vl-rider'), pois = road.querySelectorAll('.vl-poi')
+  function y(x, w) { return 90 + 24 * Math.sin(2 * Math.PI * (x - w / 2) / 640) }
+  function lay() {
+    var w = road.clientWidth, d = '', x
+    for (x = -60; x <= w + 72; x += 12) d += (d ? 'L' : 'M') + x + ' ' + y(x, w).toFixed(1)
+    road.querySelectorAll('path[class]').forEach(function (p) { p.setAttribute('d', d) })
+    rider.style.offsetPath = 'path("' + d + '")'
+    var span = Math.min(w, 1180), left = (w - span) / 2
+    pois.forEach(function (b, i) {
+      var at = left + span * (i + 0.5) / pois.length
+      b.style.left = at + 'px'; b.style.top = y(at, w) + 'px'
+    })
+  }
+  lay()
+  addEventListener('resize', lay)
+})()
