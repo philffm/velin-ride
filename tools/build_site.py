@@ -8,7 +8,7 @@
 The demo is built here from the app's own files, so it never goes out of date: the Pages workflow runs this on
 every push that touches the page or the display. Preview: python3 tools/build_site.py && python3 -m http.server -d _site
 """
-import json, pathlib, shutil, subprocess
+import hashlib, json, pathlib, shutil, subprocess
 
 root = pathlib.Path(__file__).resolve().parent.parent
 web, out = root / 'android/app/src/main/assets/web', root / '_site'
@@ -54,6 +54,12 @@ for n in names:
     scenes['nav' if n == 'name_nav' else n] = ns['scene']('nav' if n == 'name_nav' else n)
 (demo / 'scenes.js').write_text('window.VELIN_SCENES = ' + json.dumps(scenes, ensure_ascii=False) + ';\n')
 shutil.copy(root / 'tools/site-demo-mock.js', demo / 'mock.js')
+# GitHub Pages lets browsers keep a file for ten minutes: without a version in the address a new page can meet the old
+# stylesheet. The version is the file's own content, so it changes only when the file does.
+for name in ('style.css', 'demo.js'):
+    v = hashlib.sha1((out / name).read_bytes()).hexdigest()[:8]
+    for f, prefix in ((out / 'index.html', ''), (out / 'de/index.html', '../')):
+        f.write_text(once(f.read_text(), f'"{prefix}{name}"', f'"{prefix}{name}?v={v}"'))
 (out / '.nojekyll').write_text('')
 left = [str(p.relative_to(demo)) for p in demo.rglob('*') if p.suffix in ('.html', '.js', '.lua') and '/assets/' in p.read_text(errors='ignore')]
 print('built', out, 'from', commit, '| absolute /assets/ left in:', left or 'nothing')
